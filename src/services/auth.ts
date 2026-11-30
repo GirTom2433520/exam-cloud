@@ -1,5 +1,11 @@
 /** Billets 23 a 25 - Authentification Firebase : compte, connexion, deconnexion. */
-import { onAuthStateChanged, signOut, type User } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+  type User
+} from "firebase/auth";
 import { getFirebaseAuth } from "../firebase/app.ts";
 import { isFirebaseConfigured } from "../firebase/config.ts";
 import { setAuthUser, setAuthUnavailable } from "../state/auth-state.ts";
@@ -26,14 +32,12 @@ export function initAuthListener(): void {
 
 /** Billet 24 - Creation de compte. */
 export async function signUp(email: string, password: string): Promise<void> {
-  // Billet 24
-  throw new Error("Billet 24 : la creation de compte n'est pas branchee.");
+  await createUserWithEmailAndPassword(getFirebaseAuth(), email, password);
 }
 
 /** Billet 25 - Connexion. */
 export async function signIn(email: string, password: string): Promise<void> {
-  // Billet 25
-  throw new Error("Billet 25 : la connexion n'est pas branchee.");
+  await signInWithEmailAndPassword(getFirebaseAuth(), email, password);
 }
 
 /** Billet 25 - Deconnexion. */

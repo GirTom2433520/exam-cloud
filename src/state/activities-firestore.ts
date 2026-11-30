@@ -1,5 +1,16 @@
 /** Billets 26 a 29 - Les activites dans Firestore ; la configuration reste dans IndexedDB. */
-import { deleteDoc, doc, setDoc, writeBatch, type DocumentData, type QuerySnapshot } from "firebase/firestore";
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  query,
+  setDoc,
+  where,
+  writeBatch,
+  type DocumentData,
+  type QuerySnapshot
+} from "firebase/firestore";
 import { getFirestoreDb } from "../firebase/app.ts";
 import { isFirebaseConfigured } from "../firebase/config.ts";
 import { getCurrentUid } from "./auth-state.ts";
@@ -36,8 +47,11 @@ function fingerprint(activity: Activity): string {
 
 /** Billets 27 et 29 - Lit les activites de l'utilisateur connecte. */
 export async function loadMyActivitiesFromFirestore(): Promise<Activity[]> {
-  // Billets 27 et 29
-  throw new Error("Billets 27 et 29 : la lecture des activites n'est pas branchee.");
+  const uid = getCurrentUid();
+  if (!uid) return [];
+  // Billet 29 : uniquement les documents de l'utilisateur (exige aussi par les regles).
+  const q = query(collection(getFirestoreDb(), ACTIVITIES_COLLECTION), where("owner_uid", "==", uid));
+  return adoptSnapshot(await getDocs(q));
 }
 
 /** Transforme l'instantane Firestore en tableau d'Activity et amorce le cache de synchronisation. */
@@ -89,7 +103,7 @@ export async function syncActivitiesToFirestore(activities: Activity[]): Promise
 
     if (lastSyncedById.get(activity.id) === print) continue; // inchangee
 
-    // Billet 28
+    batch.set(doc(db, ACTIVITIES_COLLECTION, activity.id), payload);
 
     pending++;
   }

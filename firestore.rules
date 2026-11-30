@@ -7,14 +7,16 @@ service cloud.firestore {
 
     match /activities/{activityId} {
 
-      // Billet 30
+      // Le document existant appartient a l'utilisateur connecte.
       function estProprietaire() {
-        return false;
+        return request.auth != null
+          && resource.data.owner_uid == request.auth.uid;
       }
 
-      // Billet 30
+      // Le document envoye est attribue a l'utilisateur connecte.
       function sAttribueAMoi() {
-        return false;
+        return request.auth != null
+          && request.resource.data.owner_uid == request.auth.uid;
       }
 
       allow get, list: if estProprietaire();

@@ -53,37 +53,37 @@ Rappel : l'application se sert sur http://localhost:5173/outil_marie/
 
 PARTIE 2 - BILLETS FIREBASE ET SUPABASE (avec IA, 6 points chacun)
 -----------------------------------------------------------------
-[ ] Billet 22 - Creer l'application Firebase et initialiser Firebase dans le code.
+[x] Billet 22 - Creer l'application Firebase et initialiser Firebase dans le code.
     Code : src/firebase/app.ts  (+ valeurs a coller dans src/firebase/config.ts)
 
-[ ] Billet 23 - Ajouter le service d'authentification + utilisateur de test.
+[x] Billet 23 - Ajouter le service d'authentification + utilisateur de test.
     Code : src/firebase/app.ts
     Capture d'ecran demandee : l'utilisateur de test dans la console.
 
-[ ] Billet 24 - Permettre a l'utilisateur de creer un compte.
+[x] Billet 24 - Permettre a l'utilisateur de creer un compte.
     Code : src/services/auth.ts
 
-[ ] Billet 25 - Permettre a l'utilisateur de se connecter et de se deconnecter.
+[x] Billet 25 - Permettre a l'utilisateur de se connecter et de se deconnecter.
     Code : src/services/auth.ts
 
-[ ] Billet 26 - Ajouter Firestore et creer la collection des activites.
+[x] Billet 26 - Ajouter Firestore et creer la collection des activites.
     Code : src/firebase/app.ts
     Capture d'ecran demandee : la collection dans la console.
 
-[ ] Billet 27 - Lire les activites depuis Firestore et les afficher.
+[x] Billet 27 - Lire les activites depuis Firestore et les afficher.
     Code : src/state/activities-firestore.ts
 
-[ ] Billet 28 - Ajouter une activite via le bouton "+ Nouvelle Activite" de l'entete.
+[x] Billet 28 - Ajouter une activite via le bouton "+ Nouvelle Activite" de l'entete.
     Code : src/state/activities-firestore.ts
 
-[ ] Billet 29 - N'afficher que les activites ajoutees par l'utilisateur connecte.
+[x] Billet 29 - N'afficher que les activites ajoutees par l'utilisateur connecte.
     Code : src/state/activities-firestore.ts
 
-[ ] Billet 30 - Securiser l'acces aux donnees avec les regles Firestore.
+[x] Billet 30 - Securiser l'acces aux donnees avec les regles Firestore.
     Code : firestore.rules
     Capture d'ecran demandee : les regles publiees dans la console.
 
-[ ] Billet 31 - Photo de profil personnalisable (stockage Supabase).
+[x] Billet 31 - Photo de profil personnalisable (stockage Supabase).
     Code : src/services/profile-photo.ts
     Consoles : creer le projet Supabase, le relier a votre projet Firebase, ecrire
     puis executer supabase-storage.sql (ses exigences sont listees dans le fichier),
